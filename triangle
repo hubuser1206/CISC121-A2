@@ -1,0 +1,20 @@
+def triangle(A: list[int]) -> int:
+    # If A has fewer than 3 elements, a triangle cannot be formed
+    if len(A) < 3:
+        return 0
+
+    # Sort A from smallest to largest
+    A_sorted = sorted(A)
+
+    # Iterate i from 0 up to len(A) - 3 (inclusive in range(len(A) - 2))
+    for i in range(len(A_sorted) - 2):
+        # Check the triangle inequality condition
+        if A_sorted[i] + A_sorted[i + 1] > A_sorted[i + 2]:
+            return 1
+
+    # Return 0 if no triangular triplet is found
+    return 0
+
+
+# Example usage
+print(triangle([10, 2, 5, 1, 8, 20]))  # Output: 1
