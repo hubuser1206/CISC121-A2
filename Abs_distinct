@@ -12,3 +12,9 @@ def abs_distinct(A: list[int]) -> int:
 
 # Example usage
 print(abs_distinct([-5, -3, -1, 0, 3, 6]))  # Output: 5
+
+AI Tool Citation
+Google. (2025). Gemini [Large language model]. https://gemini.google.com
+Use: Converted my handwritten pseudocode for this problem into Python code.
+Conversation: https://share.gemini.google/eCMlmy69B1uh
+Code repository: https://github.com/hubuser1206/CISC121-A2
