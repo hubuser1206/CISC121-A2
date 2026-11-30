@@ -1,0 +1,31 @@
+def min_abs_sum_of_two(A: list[int]) -> int:
+    # Sort A from smallest to largest
+    A_sorted = sorted(A)
+
+    # Initialize left pointer at the start and right pointer at the last index
+    left = 0
+    right = len(A_sorted) - 1
+
+    # Initialize best with the absolute sum of the leftmost and rightmost elements
+    best = abs(A_sorted[left] + A_sorted[right])
+
+    # Continue while pointers have not crossed
+    while left <= right:
+        # Compute current sum of elements at left and right pointers
+        current = A_sorted[left] + A_sorted[right]
+
+        # Update best with the smaller of best and |current|
+        best = min(best, abs(current))
+
+        # Move left pointer right if current sum is negative, otherwise move right pointer left
+        if current < 0:
+            left += 1
+        else:
+            right -= 1
+
+    # Return the minimum absolute sum found
+    return best
+
+
+# Example usage
+print(min_abs_sum_of_two([1, 4, -3]))  # Output: 1
