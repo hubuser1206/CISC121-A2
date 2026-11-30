@@ -1,0 +1,16 @@
+def max_product_of_three(A: list[int]) -> int:
+    # Sort A from smallest to largest
+    A_sorted = sorted(A)
+
+    # Option 1: product of the three largest elements
+    option_1 = A_sorted[-1] * A_sorted[-2] * A_sorted[-3]
+
+    # Option 2: product of the two smallest (possibly negative) elements and the largest element
+    option_2 = A_sorted[0] * A_sorted[1] * A_sorted[-1]
+
+    # Return the bigger of option 1 and option 2
+    return max(option_1, option_2)
+
+
+# Example usage
+print(max_product_of_three([-3, 1, 2, -2, 5, 6]))  # Output: 60
